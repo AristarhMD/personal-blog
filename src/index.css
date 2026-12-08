@@ -1,1 +1,95 @@
 @import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+}
+
+html.light {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+@theme {
+  --font-sans: "DM Sans", sans-serif;
+  --font-fira: "Fira Code", monospace;
+  --color-neutral-900: #1c1a19;
+  --color-neutral-800: #201e1d;
+  --color-neutral-700: #34302d;
+  --color-neutral-600: #4a4846;
+  --color-neutral-400: #c0bfbf;
+  --color-neutral-300: #dedcda;
+  --color-neutral-200: #efedeb;
+  --color-neutral-100: #fbf9f7;
+  --color-neutral-0: #fff;
+  --color-blue-900: #002b4a;
+  --color-blue-800: #5792c0;
+  --color-blue-700: #75b0de;
+  --color-blue-500: #93cefc;
+  --color-blue-200: #e1f1fe;
+  --color-green-900: #132a18;
+  --color-green-700: #0d8531;
+  --color-green-500: #9dd3a9;
+  --color-green-200: #132a18;
+  --color-yellow-900: #4a3003;
+  --color-yellow-700: #132a18;
+  --color-yellow-500: #132a18;
+  --color-yellow-200: #132a18;
+  --color-red-600: #d92d20;
+  --color-red-400: #132a18;
+  --color-header: light-dark(#34302d, #fff);
+  --color-text: light-dark(#4a4846, #c0bfbf);
+  --color-x: light-dark(#, #);
+  --color-x: light-dark(#, #);
+  --color-x: light-dark(#, #);
+  --color-x: light-dark(#, #);
+  --color-x: light-dark(#, #);
+
+  --shadow-mob-nav: 0 8px 15px 0 rgba(8, 6, 24, 0.06);
+}
+
+@utility preset-1 {
+  @apply font-sans font-extrabold text-[2.5rem] leading-[130%] tracking-[-1px];
+}
+
+@utility preset-2 {
+  @apply font-sans font-extrabold text-[2rem] leading-[130%] tracking-[-0.5px];
+}
+
+@utility preset-3 {
+  @apply font-sans font-bold text-[1.75rem] leading-[130%] tracking-[-0.5px];
+}
+
+@utility preset-4 {
+  @apply font-sans font-semibold text-2xl leading-[130%] tracking-[-0.5px];
+}
+
+@utility preset-5 {
+  @apply font-sans font-semibold text-xl leading-[130%] tracking-[-0.5px];
+}
+
+@utility preset-6 {
+  @apply font-sans font-medium text-lg leading-[150%] tracking-[-0.5px];
+}
+
+@utility preset-7 {
+  @apply font-sans font-normal text-lg leading-[150%] tracking-[-0.2px];
+}
+
+@utility preset-7-sb {
+  @apply font-sans font-semibold text-lg leading-[150%] tracking-[-0.2px];
+}
+
+@utility preset-8 {
+  @apply font-sans font-normal text-base leading-[130%] tracking-[-0.2px];
+}
+
+@utility preset-8-i {
+  @apply font-sans font-normal text-base leading-[130%] tracking-[-0.2px] italic;
+}
+
+@utility preset-9 {
+  @apply font-fira font-normal text-base leading-[146%] tracking-[-0.4px];
+}
