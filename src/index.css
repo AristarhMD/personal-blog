@@ -39,12 +39,16 @@ html.dark {
   --color-yellow-200: #132a18;
   --color-red-600: #d92d20;
   --color-red-400: #132a18;
-  --color-header: light-dark(#34302d, #fff);
-  --color-text: light-dark(#4a4846, #c0bfbf);
-  --color-x: light-dark(#, #);
-  --color-x: light-dark(#, #);
-  --color-x: light-dark(#, #);
-  --color-x: light-dark(#, #);
+  --color-n7n0: light-dark(var(--color-neutral-700), var(--color-neutral-0));
+  --color-n6n4: light-dark(var(--color-neutral-600), var(--color-neutral-400));
+  --color-n0n8: light-dark(var(--color-neutral-0), var(--color-neutral-800));
+  --color-n2n7: light-dark(var(--color-neutral-200), var(--color-neutral-700));
+  --color-n2n3: light-dark(var(--color-neutral-200), var(--color-neutral-300));
+  --color-n0n9: light-dark(var(--color-neutral-0), var(--color-neutral-900));
+  --color-n9n0: light-dark(var(--color-neutral-900), var(--color-neutral-0));
+  --color-b5b7: light-dark(var(--color-blue-500), var(--color-blue-700));
+  --color-n1n9: light-dark(var(--color-neutral-100), var(--color-neutral-900));
+
   --color-x: light-dark(#, #);
 
   --shadow-mob-nav: 0 8px 15px 0 rgba(8, 6, 24, 0.06);
@@ -92,4 +96,8 @@ html.dark {
 
 @utility preset-9 {
   @apply font-fira font-normal text-base leading-[146%] tracking-[-0.4px];
+}
+
+@utility desk-nav-bar {
+  @apply z-1 absolute content-[''] w-full h-0.75 bottom-0 left-0 bg-b5b7;
 }
