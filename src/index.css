@@ -48,6 +48,7 @@ html.dark {
   --color-n9n0: light-dark(var(--color-neutral-900), var(--color-neutral-0));
   --color-b5b7: light-dark(var(--color-blue-500), var(--color-blue-700));
   --color-n1n9: light-dark(var(--color-neutral-100), var(--color-neutral-900));
+  --color-n3n8: light-dark(var(--color-neutral-300), var(--color-neutral-800));
 
   --color-x: light-dark(#, #);
 
@@ -100,4 +101,12 @@ html.dark {
 
 @utility desk-nav-bar {
   @apply z-1 absolute content-[''] w-full h-0.75 bottom-0 left-0 bg-b5b7;
+}
+
+@utility home-bar {
+  @apply -z-1 absolute content-[''] w-full h-2 bottom-1 left-0 bg-b5b7;
+}
+
+@utility article-bar {
+  @apply z-1 absolute content-[''] w-10 h-0.75 bottom-2 left-full bg-b5b7 ml-2.5;
 }
