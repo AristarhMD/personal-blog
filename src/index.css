@@ -232,3 +232,16 @@ html.dark {
   @apply mb-2 last:mb-0;
   color: inherit;
 }
+
+/* About page */
+.about-section {
+  @apply flex flex-col gap-6;
+}
+
+.about-section p {
+  @apply preset-7 text-n6n4;
+}
+
+.about-section strong {
+  @apply preset-7-sb;
+}
