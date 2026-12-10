@@ -15,7 +15,7 @@ function App() {
 
           <Route path="/blog">
             <Route index element={<Blog />} />
-            <Route path=":title" element={<Article />} />
+            <Route path=":slug" element={<Article />} />
           </Route>
 
           <Route path="/about" element={<About />} />

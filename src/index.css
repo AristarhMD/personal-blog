@@ -32,13 +32,13 @@ html.dark {
   --color-green-900: #132a18;
   --color-green-700: #0d8531;
   --color-green-500: #9dd3a9;
-  --color-green-200: #132a18;
+  --color-green-200: #e9f5ea;
   --color-yellow-900: #4a3003;
-  --color-yellow-700: #132a18;
-  --color-yellow-500: #132a18;
-  --color-yellow-200: #132a18;
+  --color-yellow-700: #ea9806;
+  --color-yellow-500: #facc79;
+  --color-yellow-200: #fff5e1;
   --color-red-600: #d92d20;
-  --color-red-400: #132a18;
+  --color-red-400: #f04438;
   --color-n7n0: light-dark(var(--color-neutral-700), var(--color-neutral-0));
   --color-n6n4: light-dark(var(--color-neutral-600), var(--color-neutral-400));
   --color-n0n8: light-dark(var(--color-neutral-0), var(--color-neutral-800));
@@ -49,8 +49,29 @@ html.dark {
   --color-b5b7: light-dark(var(--color-blue-500), var(--color-blue-700));
   --color-n1n9: light-dark(var(--color-neutral-100), var(--color-neutral-900));
   --color-n3n8: light-dark(var(--color-neutral-300), var(--color-neutral-800));
+  --color-n4n9: light-dark(var(--color-neutral-400), var(--color-neutral-900));
 
-  --color-x: light-dark(#, #);
+  /* Callout tokens */
+  --color-tip-bg: light-dark(var(--color-green-200), #0f2418);
+  --color-tip-border: light-dark(
+    var(--color-green-500),
+    var(--color-green-700)
+  );
+  --color-tip-text: light-dark(var(--color-green-900), var(--color-green-500));
+
+  --color-warning-bg: light-dark(var(--color-yellow-200), #2e2108);
+  --color-warning-border: light-dark(
+    var(--color-yellow-500),
+    var(--color-yellow-700)
+  );
+  --color-warning-text: light-dark(
+    var(--color-yellow-900),
+    var(--color-yellow-500)
+  );
+
+  --color-info-bg: light-dark(var(--color-blue-200), #0c2236);
+  --color-info-border: light-dark(var(--color-blue-500), var(--color-blue-800));
+  --color-info-text: light-dark(var(--color-blue-900), var(--color-blue-500));
 
   --shadow-mob-nav: 0 8px 15px 0 rgba(8, 6, 24, 0.06);
 }
@@ -113,4 +134,101 @@ html.dark {
 
 @utility section-size {
   @apply w-[83.64%] max-w-150 mx-auto;
+}
+
+/* Article style */
+
+/* --Article divider style-- */
+.article-content hr {
+  @apply my-8;
+}
+/* --Article header style-- */
+.article-content :is(h1, h2, h3, h4, h5, h6) {
+  @apply text-n7n0;
+}
+
+.article-content h2 {
+  @apply preset-3 mb-4 md:mb-3;
+}
+
+.article-content h3 {
+  @apply preset-3 mb-4 md:mb-3;
+}
+
+.article-content h4 {
+  @apply preset-4 mb-4 md:mb-3;
+}
+
+.article-content h5 {
+  @apply preset-5 mb-4 md:mb-3;
+}
+
+.article-content h6 {
+  @apply preset-6 mb-4 md:mb-3;
+}
+
+/* --Article paragraph style-- */
+.article-content p {
+  @apply preset-7 text-n6n4 mb-3;
+}
+
+.article-content * strong {
+  @apply preset-7-sb;
+}
+
+/* --Article list style-- */
+.article-content ol,
+.article-content ul {
+  @apply preset-7 text-n6n4 pl-6 flex flex-col gap-3 mb-3;
+}
+
+.article-content ol {
+  @apply list-decimal;
+}
+
+.article-content ul {
+  @apply list-disc;
+}
+
+.article-content ::marker {
+  @apply preset-7-sb;
+}
+
+/* --Article divider style-- */
+.article-content blockquote {
+  @apply px-3 py-1.5 my-4 border-l-4 border-neutral-400 text-n7n0;
+}
+
+.article-content blockquote p {
+  @apply mb-0;
+}
+
+.article-content blockquote br {
+  @apply mb-2.5;
+}
+
+/* --Article heading 1-- */
+.article-content h1 {
+  @apply preset-1 text-n7n0 mb-6;
+}
+
+/* --Article links-- */
+.article-content a {
+  @apply font-medium text-b5b7 underline underline-offset-4;
+}
+
+/* --Inline code-- */
+.article-content :not(pre) > code {
+  @apply rounded bg-n2n7 px-1.5 py-0.5 font-fira text-[0.9em] text-b5b7;
+}
+
+/* --Code block-- */
+.article-content pre {
+  @apply my-5 overflow-x-auto rounded-lg bg-n2n7 p-4 font-fira text-[0.875rem] leading-[146%] text-n7n0;
+}
+
+/* --Callout body: let callout colors win over .article-content p-- */
+.article-content .callout-body p {
+  @apply mb-2 last:mb-0;
+  color: inherit;
 }
