@@ -2,10 +2,11 @@ import { Link } from "react-router";
 import SocialList from "./reusable/SocialList";
 import LatestArticlesCard from "./reusable/LatestArticlesCard";
 import data from "../data.json";
+import Divider from "./reusable/Divider";
 
 export default function Home() {
   return (
-    <main className="mx-auto w-[83.64%] max-w-150 flex flex-col gap-8 xl:gap-12">
+    <main className="section-size flex flex-col gap-8 xl:gap-12">
       <section className="flex flex-col gap-6">
         <h1 className="self-start preset-2  relative z-1 text-n7n0 after:home-bar">
           Hi, I’m Paulina 👋
@@ -26,7 +27,7 @@ export default function Home() {
           <SocialList type="home" />
         </ul>
       </section>
-      <hr className="border-n2n7" />
+      <Divider />
       <section className="flex flex-col gap-8 ">
         <h2 className="self-start preset-2 text-n7n0 relative after:article-bar">
           Latest Articles
@@ -34,6 +35,7 @@ export default function Home() {
         <div className="flex flex-col items-start gap-6">
           {data.map((article) => (
             <LatestArticlesCard
+              key={article.slug}
               path={article.slug}
               header={article.title}
               date={article.publishedAt}

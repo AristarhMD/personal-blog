@@ -109,7 +109,7 @@ export default function Header() {
   }
 
   return (
-    <header className="pt-4">
+    <header className="pt-4 mb-8 xl:mb-12">
       <div className="mx-auto w-[91.55%] max-w-160 flex flex-col items-center">
         <div className="w-full p-1.5 bg-n0n8 ring-inset ring-1 ring-n2n7 rounded-[10px] flex">
           <img

@@ -110,3 +110,7 @@ html.dark {
 @utility article-bar {
   @apply z-1 absolute content-[''] w-10 h-0.75 bottom-2 left-full bg-b5b7 ml-2.5;
 }
+
+@utility section-size {
+  @apply w-[83.64%] max-w-150 mx-auto;
+}
