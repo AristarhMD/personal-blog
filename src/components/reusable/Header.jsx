@@ -96,6 +96,8 @@ export default function Header() {
   // Functions for btn toggle
   const handleNavToggle = () => setIsOpen((prev) => !prev);
 
+  const closeMenu = () => setIsOpen(false);
+
   function handleThemeToggle(mode) {
     setIsDark(mode);
 
@@ -188,6 +190,7 @@ export default function Header() {
                   className={({ isActive }) =>
                     isActive ? "preset-6 text-n9n0" : ""
                   }
+                  onClick={closeMenu}
                 >
                   Home
                 </NavLink>
@@ -197,6 +200,7 @@ export default function Header() {
                   className={({ isActive }) =>
                     isActive ? "preset-6 text-n9n0" : ""
                   }
+                  onClick={closeMenu}
                 >
                   Blog
                 </NavLink>
@@ -207,6 +211,7 @@ export default function Header() {
                   className={({ isActive }) =>
                     isActive ? "preset-6 text-n9n0" : ""
                   }
+                  onClick={closeMenu}
                 >
                   About
                 </NavLink>
@@ -217,6 +222,7 @@ export default function Header() {
                   className={({ isActive }) =>
                     isActive ? "preset-6 text-n9n0" : ""
                   }
+                  onClick={closeMenu}
                 >
                   Newsletter
                 </NavLink>

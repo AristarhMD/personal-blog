@@ -5,10 +5,12 @@ import Blog from "./components/Blog";
 import Article from "./components/Article";
 import About from "./components/About";
 import Newsletter from "./components/Newsletter";
+import ScrollToTop from "./components/ScrollToTop";
 
 function App() {
   return (
     <>
+      <ScrollToTop />
       <Routes>
         <Route element={<StaticData />}>
           <Route index element={<Home />} />
