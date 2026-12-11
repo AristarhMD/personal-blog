@@ -2,24 +2,21 @@ import { useState, useEffect } from "react";
 import { NavLink } from "react-router";
 
 export default function Header() {
-  const [isDark, setIsDark] = useState();
+  const [isDark, setIsDark] = useState(() => {
+    const prefTheme = localStorage.getItem("prefTheme");
+    return prefTheme === null ? null : prefTheme === "dark" ? true : false;
+  });
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
-    window
-      .matchMedia("(prefers-color-scheme: dark)")
-      .addEventListener("change", (e) => setIsDark(e.matches));
-
-    handleThemeToggle(
-      window.matchMedia("(prefers-color-scheme: dark)").matches ? true : false,
-    );
-
-    return () => {
-      window
-        .matchMedia("(prefers-color-scheme: dark)")
-        .removeEventListener("change", (e) => setIsDark(e.matches));
-    };
-  }, []);
+    isDark === null
+      ? handleThemeToggle(
+          window.matchMedia("(prefers-color-scheme: dark)").matches
+            ? true
+            : false,
+        )
+      : handleThemeToggle(isDark);
+  });
 
   // Mobile menu icons
   const hamburger = (
@@ -104,9 +101,11 @@ export default function Header() {
     if (mode === true) {
       document.documentElement.classList.add("dark");
       document.documentElement.classList.remove("light");
+      localStorage.setItem("prefTheme", "dark");
     } else {
       document.documentElement.classList.remove("dark");
       document.documentElement.classList.add("light");
+      localStorage.setItem("prefTheme", "light");
     }
   }
 
