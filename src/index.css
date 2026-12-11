@@ -41,6 +41,7 @@ html.dark {
   --color-red-400: #f04438;
   --color-n7n0: light-dark(var(--color-neutral-700), var(--color-neutral-0));
   --color-n6n4: light-dark(var(--color-neutral-600), var(--color-neutral-400));
+  --color-n6n3: light-dark(var(--color-neutral-600), var(--color-neutral-300));
   --color-n0n8: light-dark(var(--color-neutral-0), var(--color-neutral-800));
   --color-n2n7: light-dark(var(--color-neutral-200), var(--color-neutral-700));
   --color-n2n3: light-dark(var(--color-neutral-200), var(--color-neutral-300));
@@ -49,7 +50,10 @@ html.dark {
   --color-b5b7: light-dark(var(--color-blue-500), var(--color-blue-700));
   --color-n1n9: light-dark(var(--color-neutral-100), var(--color-neutral-900));
   --color-n3n8: light-dark(var(--color-neutral-300), var(--color-neutral-800));
+  --color-n3n6: light-dark(var(--color-neutral-300), var(--color-neutral-600));
   --color-n4n9: light-dark(var(--color-neutral-400), var(--color-neutral-900));
+  --color-g7g5: light-dark(var(--color-green-700), var(--color-green-500));
+  --color-r6r4: light-dark(var(--color-red-600), var(--color-red-400));
 
   /* Callout tokens */
   --color-tip-bg: light-dark(var(--color-green-200), #0f2418);

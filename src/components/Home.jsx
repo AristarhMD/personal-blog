@@ -44,7 +44,7 @@ export default function Home() {
         </div>
         <Link
           to="/blog"
-          className="self-start relative after:desk-nav-bar preset-6 text-n7n0 hover:opacity-70"
+          className="self-start relative after:desk-nav-bar preset-6 text-n7n0 hover:opacity-70 focus:ring-offset-2 focus:ring-offset-n1n9 focus:ring-2 focus:ring-blue-800 focus:outline-none focus:rounded-lg"
         >
           View all articles
         </Link>

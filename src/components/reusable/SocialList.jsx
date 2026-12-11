@@ -3,12 +3,12 @@ export default function SocialList({ type }) {
     "size-10 flex items-center justify-center bg-n0n8 border border-n2n7 rounded-[10px] hover:bg-n2n7 hover:border-n3n8";
   return (
     <>
-      <li className={`group  ${type ? style : ""}`}>
+      <li className={`group  ${type ? style : ""} outline-none `}>
         <a
           target="_blank"
           rel="noopener noreferrer"
           href="https://x.com/"
-          className="w-full h-full flex items-center justify-center"
+          className={`w-full h-full flex items-center justify-center ${type ? "rounded-[10px]" : "rounded-xs"} focus:ring-offset-2 focus:ring-offset-n1n9 focus:ring-2 focus:ring-blue-800 focus:outline-none`}
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -27,7 +27,7 @@ export default function SocialList({ type }) {
           target="_blank"
           rel="noopener noreferrer"
           href="https://github.com/"
-          className="w-full h-full flex items-center justify-center"
+          className={`w-full h-full flex items-center justify-center ${type ? "rounded-[10px]" : "rounded-xs"} focus:ring-offset-2 focus:ring-offset-n1n9 focus:ring-2 focus:ring-blue-800 focus:outline-none`}
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -46,7 +46,7 @@ export default function SocialList({ type }) {
           target="_blank"
           rel="noopener noreferrer"
           href="https://www.linkedin.com/"
-          className="w-full h-full flex items-center justify-center"
+          className={`w-full h-full flex items-center justify-center ${type ? "rounded-[10px]" : "rounded-xs"} focus:ring-offset-2 focus:ring-offset-n1n9 focus:ring-2 focus:ring-blue-800 focus:outline-none`}
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -65,7 +65,7 @@ export default function SocialList({ type }) {
           target="_blank"
           rel="noopener noreferrer"
           href="https://www.frontendmentor.io/"
-          className="w-full h-full flex items-center justify-center"
+          className={`w-full h-full flex items-center justify-center ${type ? "rounded-[10px]" : "rounded-xs"} focus:ring-offset-2 focus:ring-offset-n1n9 focus:ring-2 focus:ring-blue-800 focus:outline-none`}
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"

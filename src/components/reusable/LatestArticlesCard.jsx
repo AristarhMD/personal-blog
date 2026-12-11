@@ -17,7 +17,7 @@ export default function LatestArticlesCard({
     <article className="flex flex-col gap-2">
       <Link
         to={`/blog/${path}`}
-        className="preset-5 text-n7n0 hover:opacity-70"
+        className="preset-5 text-n7n0 hover:opacity-70 focus:ring-offset-2 focus:ring-offset-n1n9 focus:ring-2 focus:ring-blue-800 focus:outline-none focus:rounded-lg"
       >
         {header}
       </Link>
