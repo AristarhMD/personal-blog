@@ -110,126 +110,151 @@ export default function Header() {
   }
 
   return (
-    <header className="pt-4 mb-8 xl:mb-12">
-      <div className="mx-auto w-[91.55%] max-w-160 flex flex-col items-center">
-        <div className="w-full p-1.5 bg-n0n8 ring-inset ring-1 ring-n2n7 rounded-[10px] flex">
-          <img
-            src="/images/image-avatar.jpg"
-            alt="Avatar of the Paulina"
-            className="size-10 rounded-[10px]"
-          />
+    <>
+      <img
+        src={
+          isDark ? "./images/pattern-dark.svg" : "./images/pattern-light.svg"
+        }
+        alt="background images"
+        className="hidden xl:flex absolute top-0 left-full -translate-x-1/2"
+      />
 
-          {/* Mobile nav btn */}
-          <button
-            type="button"
-            className={`ml-auto mr-1.5 cursor-pointer size-10 rounded-[10px] flex items-center justify-center ${isOpen ? "bg-n7n0" : ""} md:hidden`}
-            onClick={handleNavToggle}
+      <img
+        src={
+          isDark ? "./images/pattern-dark.svg" : "./images/pattern-light.svg"
+        }
+        alt="background images"
+        className="hidden xl:flex absolute top-56.75 right-full translate-x-1/2"
+      />
+      <header className="pt-4 mb-8 xl:mb-12">
+        <div className="mx-auto w-[91.55%] max-w-160 flex flex-col items-center">
+          <div className="w-full p-1.5 bg-n0n8 ring-inset ring-1 ring-n2n7 rounded-[10px] flex">
+            <img
+              src="/images/image-avatar.jpg"
+              alt="Avatar of the Paulina"
+              className="size-10 rounded-[10px]"
+            />
+
+            {/* Mobile nav btn */}
+            <button
+              type="button"
+              className={`ml-auto mr-1.5 cursor-pointer size-10 rounded-[10px] flex items-center justify-center ${isOpen ? "bg-n7n0" : ""} md:hidden`}
+              onClick={handleNavToggle}
+            >
+              {isOpen ? close : hamburger}
+            </button>
+
+            {/* Desktop nav */}
+            <nav className="hidden ml-auto mr-5 md:flex items-center gap-6 preset-8 text-neutral-600">
+              <NavLink
+                to="/"
+                className={({ isActive }) =>
+                  isActive
+                    ? "rounded-sm text-n9n0 relative after:desk-nav-bar focus:ring-offset-2 focus:ring-offset-n1n9 focus:ring-2 focus:ring-blue-800 focus:outline-none"
+                    : "rounded-sm focus:ring-offset-2 focus:ring-offset-n1n9 focus:ring-2 focus:ring-blue-800 focus:outline-none relative hover:after:desk-nav-bar"
+                }
+              >
+                Home
+              </NavLink>
+
+              <NavLink
+                to="/blog"
+                className={({ isActive }) =>
+                  isActive
+                    ? "rounded-sm text-n9n0 relative after:desk-nav-bar focus:ring-offset-2 focus:ring-offset-n1n9 focus:ring-2 focus:ring-blue-800 focus:outline-none"
+                    : "rounded-sm focus:ring-offset-2 focus:ring-offset-n1n9 focus:ring-2 focus:ring-blue-800 focus:outline-none relative hover:after:desk-nav-bar"
+                }
+              >
+                <p className="relative z-2">Blog</p>
+              </NavLink>
+
+              <NavLink
+                to="/about"
+                className={({ isActive }) =>
+                  isActive
+                    ? "rounded-sm text-n9n0 relative after:desk-nav-bar focus:ring-offset-2 focus:ring-offset-n1n9 focus:ring-2 focus:ring-blue-800 focus:outline-none"
+                    : "rounded-sm focus:ring-offset-2 focus:ring-offset-n1n9 focus:ring-2 focus:ring-blue-800 focus:outline-none relative hover:after:desk-nav-bar"
+                }
+              >
+                About
+              </NavLink>
+
+              <NavLink
+                to="/newsletter"
+                className={({ isActive }) =>
+                  isActive
+                    ? "rounded-sm text-n9n0 relative after:desk-nav-bar focus:ring-offset-2 focus:ring-offset-n1n9 focus:ring-2 focus:ring-blue-800 focus:outline-none"
+                    : "rounded-sm focus:ring-offset-2 focus:ring-offset-n1n9 focus:ring-2 focus:ring-blue-800 focus:outline-none relative hover:after:desk-nav-bar"
+                }
+              >
+                Newsletter
+              </NavLink>
+            </nav>
+
+            {/* Theme toggler */}
+            <button
+              type="button"
+              className="cursor-pointer rounded-lg size-10 flex items-center justify-center bg-n1n9 ring-inset ring-1 ring-n2n7"
+              onClick={() => handleThemeToggle(!isDark)}
+            >
+              {isDark ? sun : moon}
+            </button>
+          </div>
+
+          {/* Mobile modal */}
+          <div
+            className={`grid overflow-hidden w-full  ${isOpen ? "grid-rows-[1fr] opacity-100 mt-3 " : "grid-rows-[0fr] opacity-0 mt-0"} ease-in-out transition-all duration-300 `}
           >
-            {isOpen ? close : hamburger}
-          </button>
+            <div className="min-h-0 overflow-hidden">
+              <div className="mt-3 bg-n0n8 ring-inset ring-1 ring-n2n7 shadow-mob-nav p-3 rounded-[10px] w-full">
+                <nav className="flex flex-col items-start gap-1.5 preset-7 text-neutral-600">
+                  <NavLink
+                    to="/"
+                    className={({ isActive }) =>
+                      isActive ? "preset-6 text-n9n0" : ""
+                    }
+                    onClick={closeMenu}
+                  >
+                    Home
+                  </NavLink>
+                  <hr className="w-full border-n2n7" />
+                  <NavLink
+                    to="/blog"
+                    className={({ isActive }) =>
+                      isActive ? "preset-6 text-n9n0" : ""
+                    }
+                    onClick={closeMenu}
+                  >
+                    Blog
+                  </NavLink>
+                  <hr className="w-full border-n2n7" />
 
-          {/* Desktop nav */}
-          <nav className="hidden ml-auto mr-5 md:flex items-center gap-6 preset-8 text-neutral-600">
-            <NavLink
-              to="/"
-              className={({ isActive }) =>
-                isActive ? "text-n9n0 relative after:desk-nav-bar" : ""
-              }
-            >
-              Home
-            </NavLink>
+                  <NavLink
+                    to="/about"
+                    className={({ isActive }) =>
+                      isActive ? "preset-6 text-n9n0" : ""
+                    }
+                    onClick={closeMenu}
+                  >
+                    About
+                  </NavLink>
+                  <hr className="w-full border-n2n7" />
 
-            <NavLink
-              to="/blog"
-              className={({ isActive }) =>
-                isActive ? "text-n9n0 relative after:desk-nav-bar" : ""
-              }
-            >
-              <p className="relative z-2">Blog</p>
-            </NavLink>
-
-            <NavLink
-              to="/about"
-              className={({ isActive }) =>
-                isActive ? "text-n9n0 relative after:desk-nav-bar" : ""
-              }
-            >
-              About
-            </NavLink>
-
-            <NavLink
-              to="/newsletter"
-              className={({ isActive }) =>
-                isActive ? "text-n9n0 relative after:desk-nav-bar" : ""
-              }
-            >
-              Newsletter
-            </NavLink>
-          </nav>
-
-          {/* Theme toggler */}
-          <button
-            type="button"
-            className="cursor-pointer rounded-lg size-10 flex items-center justify-center bg-n1n9 ring-inset ring-1 ring-n2n7"
-            onClick={() => handleThemeToggle(!isDark)}
-          >
-            {isDark ? sun : moon}
-          </button>
-        </div>
-
-        {/* Mobile modal */}
-        <div
-          className={`grid overflow-hidden w-full  ${isOpen ? "grid-rows-[1fr] opacity-100 mt-3 " : "grid-rows-[0fr] opacity-0 mt-0"} ease-in-out transition-all duration-300 `}
-        >
-          <div className="min-h-0 overflow-hidden">
-            <div className="mt-3 bg-n0n8 ring-inset ring-1 ring-n2n7 shadow-mob-nav p-3 rounded-[10px] w-full">
-              <nav className="flex flex-col items-start gap-1.5 preset-7 text-neutral-600">
-                <NavLink
-                  to="/"
-                  className={({ isActive }) =>
-                    isActive ? "preset-6 text-n9n0" : ""
-                  }
-                  onClick={closeMenu}
-                >
-                  Home
-                </NavLink>
-                <hr className="w-full border-n2n7" />
-                <NavLink
-                  to="/blog"
-                  className={({ isActive }) =>
-                    isActive ? "preset-6 text-n9n0" : ""
-                  }
-                  onClick={closeMenu}
-                >
-                  Blog
-                </NavLink>
-                <hr className="w-full border-n2n7" />
-
-                <NavLink
-                  to="/about"
-                  className={({ isActive }) =>
-                    isActive ? "preset-6 text-n9n0" : ""
-                  }
-                  onClick={closeMenu}
-                >
-                  About
-                </NavLink>
-                <hr className="w-full border-n2n7" />
-
-                <NavLink
-                  to="/newsletter"
-                  className={({ isActive }) =>
-                    isActive ? "preset-6 text-n9n0" : ""
-                  }
-                  onClick={closeMenu}
-                >
-                  Newsletter
-                </NavLink>
-              </nav>
+                  <NavLink
+                    to="/newsletter"
+                    className={({ isActive }) =>
+                      isActive ? "preset-6 text-n9n0" : ""
+                    }
+                    onClick={closeMenu}
+                  >
+                    Newsletter
+                  </NavLink>
+                </nav>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </header>
+      </header>
+    </>
   );
 }
