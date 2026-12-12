@@ -98,7 +98,7 @@ export default function Newsletter() {
               />
               {status.message && (
                 <p
-                  role={status.inva ? "alert" : "status"}
+                  role={status.invalid ? "alert" : "status"}
                   className={`flex items-center gap-2 preset-8 ${status.invalid ? "text-r6r4" : "text-g7g5"} `}
                 >
                   {status.invalid ? errorIcon : successIcon} {status.message}

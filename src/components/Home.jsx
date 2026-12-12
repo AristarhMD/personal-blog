@@ -33,7 +33,7 @@ export default function Home() {
           Latest Articles
         </h2>
         <div className="flex flex-col items-start gap-6">
-          {data.map((article) => (
+          {data.slice(0, 5).map((article) => (
             <LatestArticlesCard
               key={article.slug}
               path={article.slug}

@@ -10,7 +10,7 @@ export default function LatestArticlesCard({
     month: "long",
     day: "numeric",
     year: "numeric",
-    timezone: "UTC",
+    timeZone: "UTC",
   });
 
   return (

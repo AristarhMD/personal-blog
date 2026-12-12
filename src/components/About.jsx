@@ -67,8 +67,8 @@ export default function About() {
         <div className="rounded-md overflow-hidden">
           <picture>
             <source
-              media="(minWidth:768px )"
-              srcset="./images/image-workspace-large.jpg"
+              media="(min-width: 768px)"
+              srcSet="./images/image-workspace-large.jpg"
             />
             <img
               src="./images/image-workspace-small.jpg"

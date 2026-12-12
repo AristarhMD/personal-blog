@@ -140,6 +140,8 @@ export default function Header() {
               type="button"
               className={`ml-auto mr-1.5 cursor-pointer size-10 rounded-[10px] flex items-center justify-center ${isOpen ? "bg-n7n0" : ""} md:hidden`}
               onClick={handleNavToggle}
+              aria-expanded={isOpen}
+              aria-label="Mobile menu toggler"
             >
               {isOpen ? close : hamburger}
             </button>
@@ -196,6 +198,7 @@ export default function Header() {
               type="button"
               className="cursor-pointer rounded-lg size-10 flex items-center justify-center bg-n1n9 ring-inset ring-1 ring-n2n7"
               onClick={() => handleThemeToggle(!isDark)}
+              aria-label="Theme toggler"
             >
               {isDark ? sun : moon}
             </button>
